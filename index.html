@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2545">
+  <title>Standing for the Simulated: Communities Should Be Able to Contest Simulations Offered as Evidence About Them</title>
+  <meta name="description" content="A position paper accepted at the Social Sim workshop at AAAI-27. When an LLM simulation of a community is offered to a decision-maker as evidence, that community should be able to see it, correct it and place a hold on it.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Standing for the Simulated">
+  <meta property="og:description" content="A position paper accepted at the Social Sim workshop at AAAI-27. When an LLM simulation of a community is offered to a decision-maker as evidence, that community should be able to see it, correct it and place a hold on it.">
+  <meta property="og:image" content="https://tirtho149.github.io/standing-for-the-simulated/static/images/figure1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans:400,500,700|Noto+Sans:400,600,700|Source+Code+Pro:500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/page.css">
+  <link rel="stylesheet" href="static/css/extras.css">
+  <link rel="stylesheet" href="static/css/site.css">
+  <link rel="stylesheet" href="static/css/paper.css">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+</head>
+<body>
+
+<nav class="vb-nav" aria-label="Sections"><div class="inner"><a class="brand" href="#top">Standing for the Simulated</a><div class="links"><a href="#venue">AAAI-27</a><a href="#tldr">TL;DR</a><a href="#accuracy">Accuracy</a><a href="#rights">Rights</a><a href="#walk">Walkthrough</a><a href="#loopholes">Loopholes</a><a href="#views">Objections</a><a href="#abstract">Abstract</a><a href="#BibTeX">BibTeX</a><a href="#team">Team</a></div></div></nav>
+
+<section class="hero vb-hero" id="top">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <div class="badge-row"><span class="pill ws"><i class="fas fa-users"></i> AAAI 2027 &middot; Social Sim</span><span class="pill acc">Accepted</span><span class="pill pos"><i class="fas fa-bullhorn"></i> Position paper</span></div>
+      <h1 class="title is-1 publication-title"><span class="grad-text">Standing for the Simulated</span>: Communities Should Be Able to Contest Simulations Offered as Evidence About Them</h1>
+      <p class="tagline">When a simulation speaks for a community in a decision, the real community should be able to answer it.</p>
+      <div class="publication-authors"><div class="author-list">
+        <span class="author-block"><a href="https://tirtho149.github.io/" target="_blank" rel="noopener">Tirtho Roy</a></span>
+        <span class="author-block"><a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank" rel="noopener">Ushashi Bhattacharjee</a></span>
+      </div></div>
+      <div class="affils">Iowa State University</div>
+      <div class="publication-links"><span class="link-block"><a class="button is-normal is-rounded is-dark is-soon" aria-disabled="true"><span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (soon)</span></a></span><span class="link-block"><a class="button is-normal is-rounded is-dark is-soon" aria-disabled="true"><span class="icon"><i class="fas fa-book-open"></i></span><span>OpenReview (soon)</span></a></span><span class="link-block"><a class="button is-normal is-rounded is-dark" href="#BibTeX"><span class="icon"><i class="fas fa-quote-right"></i></span><span>BibTeX</span></a></span></div>
+      <div class="demo" id="demo" aria-label="Interactive: does standing attach?">
+        <div class="dq"><span class="tag">Try it</span><span>A simulation predicts what a community thinks. Does that community hold standing?</span><span class="illus">Hypothetical cases</span></div>
+        <div style="text-align:left;margin-top:.6rem">
+          <div class="sim-row"><span class="sim-k">Cases</span><span id="presets" class="ld-presets"></span></div>
+          <div class="cols2" style="margin-top:.4rem">
+            <div><div id="tests"></div><div class="fldrow"><span class="sim-k">Who holds it</span><span id="holder"></span></div></div>
+            <div><div class="outcome" id="t-out" aria-live="polite"></div><div class="lanes" id="t-rights"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="stat-strip"><div class="stat"><div class="num">3</div><div class="lbl">conditions that trigger standing</div></div><div class="stat"><div class="num">4</div><div class="lbl">rights: notice, review, correction, hold</div></div><div class="stat"><div class="num">4</div><div class="lbl">interests that accuracy leaves open</div></div><div class="stat"><div class="num">3</div><div class="lbl">measures the public can compute</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="venue" style="padding-top:2rem;padding-bottom:2rem">
+  <div class="container reveal"><div class="nips-band"><div class="in">
+    <div class="logo ws-logo">Social Sim<br><small>AAAI 2027</small></div>
+    <div><div class="k">AAAI 2027 workshop &middot; Accepted paper</div><h2>Accepted at the Third Workshop on Social Simulation with LLMs: From Proxies to Populations (Social Sim&rsquo;27)</h2><p>The presentation format will be announced. The camera-ready paper will be added here.</p><div class="meta"><span><i class="fas fa-check-circle"></i>Decision: Accept</span><span><i class="fas fa-map-marker-alt"></i>Montr&eacute;al, Canada</span><span><i class="fas fa-calendar-alt"></i>February 22, 2027</span><span><i class="fas fa-link"></i><a href="https://sites.google.com/view/social-sims-with-llms" target="_blank" rel="noopener">Workshop page</a></span></div></div>
+    <div class="go"><a class="s" href="#BibTeX"><i class="fas fa-quote-right"></i> Cite</a></div>
+  </div></div></div>
+</section>
+
+<section class="section is-tint" id="tldr">
+  <div class="container reveal">
+    <div class="tldr-card"><div class="hd"><i class="fas fa-lightbulb"></i> Who may answer the simulation?</div><div class="bd"><p>Language models now simulate residents, and the output is offered to people who decide about those residents. An accurate simulation can still replace the answer of the community or let a sponsor rehearse its objections in private.</p><p class="key"><b class="k">TL;DR</b>When simulation output <b>enters a decision record</b> as evidence about a community, that community should get <b>notice, review, an answered correction and a hold</b>.</p></div></div>
+    <div class="fig-card" style="margin-top:1.4rem"><img class="zoomable" src="static/images/figure1.png" alt="Figure 1: the standing protocol and the rights by holder type"><p class="description"><b>Figure 1.</b> (a) The standing protocol, with lanes for who acts. (b) Rights by type of holder. Click to zoom.</p></div>
+  </div>
+</section>
+
+<section class="section" id="accuracy">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Argument</span><h2 class="title is-3">What accuracy leaves open</h2></div>
+    <p class="same">Suppose validation improves. Which concerns does it settle?</p>
+    <div style="text-align:center" id="acc-seg"></div>
+    <div class="lanes" id="acc" style="max-width:820px;margin:1rem auto 0" aria-live="polite"></div>
+    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>Validation asks whether the simulation is right. Standing asks who may answer it.</span></div>
+  </div>
+</section>
+
+<section class="section is-tint" id="rights">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Protocol</span><h2 class="title is-3">Four rights, attached to use</h2></div>
+    <div class="cards3">
+      <div class="c3"><h3>Notice</h3>The question, the group and the intended use, before anyone relies on the output.</div>
+      <div class="c3 g"><h3>Review</h3>A plain-language packet with personas, sources, prompts, the output and all runs, including discarded ones. Personal data of interviewees are removed.</div>
+      <div class="c3 p"><h3>Correction</h3>The sponsor answers each statement: accepted and rerun, rejected with reasons, or out of scope. The statement stays attached.</div>
+      <div class="c3 o"><h3>Hold</h3>The output is kept out of the record. It is binding for a governing authority and time-limited elsewhere.</div>
+    </div>
+    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>A hold stops a piece of evidence. It does not stop the research or the decision itself.</span></div>
+  </div>
+</section>
+
+<section class="section" id="walk">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Walkthrough</span><h2 class="title is-3">A hypothetical relocation</h2></div>
+    <p class="same">A city plans to move a manufactured-home park of 300 households for a flood barrier. Step through the protocol.</p>
+    <div style="max-width:820px;margin:0 auto"><div class="lanes" id="w-box"></div><div class="step-nav"><button class="button is-small is-rounded" type="button" id="w-prev">Back</button><span id="w-n" class="mono"></span><button class="button is-small is-rounded is-dark" type="button" id="w-next">Next</button></div></div>
+  </div>
+</section>
+
+<section class="section is-tint" id="hold">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Interactive</span><h2 class="title is-3">What happens after a hold?</h2></div>
+    <div class="cols2"><div><div class="fldrow"><span class="sim-k">Holder</span><div id="h-type"></div></div><div class="fldrow"><span class="sim-k">Next step</span><div class="picks" id="h-act"></div></div></div>
+    <div><div class="outcome" id="h-out" aria-live="polite"></div><div class="c-small"><b>The decision:</b> stays with the decision-maker in every branch.</div></div></div>
+  </div>
+</section>
+
+<section class="section" id="record">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Interactive</span><h2 class="title is-3">Three measures from public records</h2></div>
+    <p class="same">Toy numbers. Anyone can compute these rates from the standing records.</p>
+    <div class="calc"><div class="calc-l"><div class="sl"><label for="r-e">Disclosed entries</label><input type="range" id="r-e" min="0" max="40" step="1" value="20"><output id="o-r-e"></output></div><div class="sl"><label for="r-c">With a complete record</label><input type="range" id="r-c" min="0" max="40" step="1" value="15"><output id="o-r-c"></output></div><div class="sl"><label for="r-f">Corrections filed</label><input type="range" id="r-f" min="0" max="60" step="1" value="30"><output id="o-r-f"></output></div><div class="sl"><label for="r-a">Answered on time</label><input type="range" id="r-a" min="0" max="60" step="1" value="24"><output id="o-r-a"></output></div><div class="sl"><label for="r-h">Holds placed</label><input type="range" id="r-h" min="0" max="20" step="1" value="8"><output id="o-r-h"></output></div><div class="sl"><label for="r-o">Holds overridden</label><input type="range" id="r-o" min="0" max="20" step="1" value="2"><output id="o-r-o"></output></div></div><div class="lanes" id="rates" style="margin-top:0"></div></div>
+    <div class="takeaway"><span class="icon"><i class="fas fa-lightbulb"></i></span><span>These rates describe the process only. They do not show whether a community felt represented or whether a decision improved.</span></div>
+  </div>
+</section>
+
+<section class="section is-tint" id="loopholes">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Loopholes</span><h2 class="title is-3">Ways to evade it, and the reply</h2></div>
+    <div class="cards3 by3"><div class="c3 o"><h3>Call the population “general public.”</h3>The trigger looks at the scope of the decision. The label does not control.</div><div class="c3 o"><h3>Rerun until a correction disappears.</h3>The packet contains all runs.</div><div class="c3 o"><h3>Arrange a friendly holder.</h3>The order of holders is published before any output is seen, and the funding is disclosed.</div><div class="c3 o"><h3>Cite the result only in a side briefing.</h3>Entry covers any document given to the decision-maker. Reliance that is never written down remains out of reach.</div><div class="c3 o"><h3>Present the record as endorsement.</h3>The rule forbids it. The record documents process and not agreement.</div><div class="c3 p"><h3>Place holds to slow a project.</h3>A hold removes one output for one period. The project can proceed without it.</div></div>
+  </div>
+</section>
+
+<section class="section" id="views">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Alternative views</span><h2 class="title is-3">Objections, and what would count against the thesis</h2></div>
+    <div class="views"><details open><summary>Validation is enough.</summary><p>Standing does not replace validation. Validation asks whether the simulation is right, and standing asks who may answer it.</p></details>
+<details><summary>Groups cannot hold rights.</summary><p>Communities have unclear boundaries and contain dissent. The order of holders is fixed and public, any member may file a correction, and the hold of a panel is weaker than that of a governing authority.</p></details>
+<details><summary>The floor is too low.</summary><p>For decisions of high consequence the paper agrees that participation should begin before a model is built. Standing is a floor at a point that can be observed.</p></details>
+<details><summary>The cost is too high.</summary><p>Small administrations may drop simulation, and holds may favor organized groups. Short packets and shared conveners reduce the cost but do not remove it.</p></details>
+</div>
+    <div class="wrong"><div class="wh"><i class="fas fa-flask"></i> The proposed test</div><p>Take a real, low-stakes local decision. Compare reports alone, reports plus standing, and direct consultation as a reference.</p><ul><li>Standing adds neither substantive corrections nor perceived fairness.</li><li>Holds mainly serve advantaged groups.</li><li>Sponsors respond by hiding use.</li></ul><p>Any of these would count against the thesis.</p></div>
+  </div>
+</section>
+
+
+<section class="section" id="abstract">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Paper</span><h2 class="title is-3">Abstract</h2></div>
+    <div class="prose has-text-justified"><p>When an LLM social simulation is offered to a decision-maker as evidence of how an identifiable community thinks or would respond, we argue that the community should hold standing over that use. Better validation does not settle the matter, because an accurate simulation can still replace a community's own answer or let a sponsor rehearse the community's objections in private. Earlier work has asked that communities be able to see, contest and correct such simulations. We specify what that request leaves open: when the obligation attaches, who holds it, what each right demands of the sponsor, and what happens when the parties disagree. Standing attaches when output enters a decision record, not when a model runs. It provides notice, review, answered correction and a hold on the output, which is binding where a community already has governing authority and time-limited elsewhere. A hold stops a piece of evidence. It does not stop research or the decision itself.</p></div>
+    <div class="takeaway" style="margin-top:1rem"><span class="icon"><i class="fas fa-info-circle"></i></span><span>A position paper with no experiments. The cases and numbers on this page are hypothetical, and the proposal does not describe current law.</span></div>
+  </div>
+</section>
+
+<section class="section is-tint" id="BibTeX">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">Cite</span><h2 class="title is-3">BibTeX</h2></div>
+    <p class="bib-status">Accepted at the Third Workshop on Social Simulation with LLMs (Social Sim’27) at AAAI-27.</p>
+    <div class="bib-wrap"><button class="copy-btn" type="button" data-copy="bibtex"><i class="far fa-copy"></i> Copy</button>
+      <pre><code id="bibtex">@inproceedings{roy2027standing,
+  title     = {Standing for the Simulated: Communities Should Be Able
+               to Contest Simulations Offered as Evidence About Them},
+  author    = {Roy, Tirtho and Bhattacharjee, Ushashi},
+  booktitle = {Third Workshop on Social Simulation with LLMs
+               (Social Sim'27) at AAAI 2027},
+  year      = {2027}
+}</code></pre></div>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="container reveal">
+    <div class="sec-head"><span class="sec-kicker">People</span><h2 class="title is-3">Team</h2></div>
+    <div class="team"><div class="member"><a href="https://tirtho149.github.io/" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Tirtho.png" alt="Tirtho Roy"></div><div class="nm">Tirtho Roy</div></a><div class="af">Iowa State University</div><div class="links2"><a href="https://www.linkedin.com/in/tirtho-roy-apon/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a><a href="https://scholar.google.com/citations?user=v1y3XMUAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a></div></div><div class="member"><a href="https://www.linkedin.com/in/ushashi-bhattacharjee/" target="_blank" rel="noopener"><div class="ph"><img src="static/images/team/Ushashi.png" alt="Ushashi Bhattacharjee"></div><div class="nm">Ushashi Bhattacharjee</div></a><div class="af">Iowa State University</div><div class="links2"><a href="https://scholar.google.com/citations?user=nE0JzCEAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a></div></div></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="container"><div class="content has-text-centered">
+  <p>Iowa State University. This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a>, which was adopted from the <a href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a> project page. This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+</div></div></footer>
+
+<script src="static/js/ui.js"></script>
+<script src="static/js/site.js"></script>
+</body>
+</html>
